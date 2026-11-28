@@ -17,6 +17,14 @@ Each course/feature ships as its own commit. Update this file as each lands.
 
 ---
 
+## 2026-11-28 (clarity fix)
+
+- ✅ **Pawai Hewan: levels that looked unanswerable.** Adhi sent a screenshot of a level with "no right answer": a translate round (Pawai Malam) where Kiki's row was cat, owl, rabbit and the choices were penguin, lion, frog. Diagnosis: every round always had a valid answer (the play-through taps one every time), but translate rounds accept *any* new animal for a new role and nothing on screen said so; the orange cat and orange lion also looked alike across the two rows. "Find the one in the wrong place" rounds have no buttons at all, which can read the same way.
+  - **Translate:** each role stands on a coloured disc in Kiki's row and in her empty slots (same colour = same animal); when the next pick is free, all unused choices pulse together and the voice says "Pilih teman baru, yang mana saja!"; a miss on an already-chosen colour lights the earlier animal on that colour and the right button ("Lihat warnanya! Warnanya sama, hewannya juga sama."); picking an animal already used says "Teman itu sudah dipakai. Pilih teman yang lain!". New animals now avoid the model's colour families. Bubble text: "Pola sama, teman baru (pilih bebas)".
+  - **Fix rounds:** a bouncing 👆 just under the row, removed once she taps the right animal.
+  - **Voice:** three new lines (`tr_pilih`, `tr_sama`, `tr_lain`) and a reworded `in_translate` (135 lines; no clips recorded yet, so nothing goes stale).
+  - **Checks:** screenshots of translate and fix rounds at three sizes; full 50-level real-tap play-through re-run (see the commit).
+
 ## 2026-11-28 (art redesign)
 
 - ✅ **Pawai Hewan: new art.** Adhi asked to "make the graphic better". Honest diagnosis: emoji animals looked like clip-art and differ per device, scenes were flat shapes, and on portrait phones the scene's side details were cropped away while the parade road floated in the sky.
