@@ -17,6 +17,16 @@ Each course/feature ships as its own commit. Update this file as each lands.
 
 ---
 
+## 2026-11-28 (art redesign)
+
+- ✅ **Pawai Hewan: new art.** Adhi asked to "make the graphic better". Honest diagnosis: emoji animals looked like clip-art and differ per device, scenes were flat shapes, and on portrait phones the scene's side details were cropped away while the parade road floated in the sky.
+  - **Cast:** 13 hand-drawn SVG animals (kucing, katak, kelinci, monyet, anak ayam, panda, kepiting, penguin, singa, burung hantu, tikus, sapi, ayam) + Kiki the drum-major cat + balloons, one consistent cartoon style with ink outlines and blush cheeks. Inline per item so every animal blinks on its own timing and steps its feet while the parade marches off. Cat recoloured orange and moved to the lion's colour family (`O`) so two look-alike animals never share a pattern.
+  - **Scenery:** layered per place: sky (gradient, drifting clouds, smiling sun or moon, twinkling stars and fireworks at night), bunting or swaying lanterns across the top (hidden on short screens and the map), a horizon strip standing exactly on the top parade road (`--hz`, set in `layout()`), a textured ground (grass/sand/forest/rice/cobbles), and corner pieces pinned to the bottom corners (tree and flowers, umbrella and palm, pine and mushrooms, hut and palm, lamp posts and a food cart). Floats: polka-dot sides, scalloped skirt, spoked wheels that turn when marching. Road: striped parade street.
+  - **Screens:** start (bouncing colourful title, Kiki pill, cast marching on a road, scenery of the place she's up to), map (route of place medallions, Kiki badge on the next level, two-tone tokens), win card (turning rays).
+  - **Files:** `courses/games/raya-pawai-v1.html` (game logic, levels, voice and wiring unchanged), `CLAUDE.md`, `PROGRESS.md`.
+  - **Checks:** screenshot review at 390×844, 844×390 and 1024×768 across copy, colour, size, fix, translate and grow levels plus start/map/win; fixed in review: the model parade standing in the hills (horizon now follows the upper lane), the subtitle smeared by the title outline, win rays hidden behind the card, night windows showing between the rows, bunting over the map labels, a blank start screen. Full 50-level real-tap play-through at three sizes re-run (results below in this entry's commit).
+  - **Honest gaps:** not seen on a real device; more animated elements than before (clouds, blinking, rays), so frame rate on an old tablet is untested; reduced-motion users get the static version.
+
 ## 2026-11-28 (later)
 
 - 🚧 **Pawai Hewan: ready for a natural recorded voice** (waiting on Adhi's Google key). Adhi asked for a more natural voice than the device's text-to-speech. Agreed approach: record every spoken line once as an audio file and ship the files (offline, same voice on every device, no key in the page). Microsoft's voices (via the unofficial `edge-tts`) were sampled first; Adhi then chose **Google Cloud Text-to-Speech** as likely better.
