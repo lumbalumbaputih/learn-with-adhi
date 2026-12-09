@@ -17,6 +17,48 @@ Each course/feature ships as its own commit. Update this file as each lands.
 
 ---
 
+## 2026-12-09
+
+- ✅ **Piala Kapi ⚽: a 3D football tournament for Rayyan** (new: `courses/games/rayyan-bola-v1.html`, key `rayyanBola`). Adhi asked "bikinin game buat rayyan dong, seputar bola". He was asked first and chose: *sepak bola*, *hidden learning* (math as the controls, stars count on his map, no "Salah!"), *3D (Three.js)*, *solo plus a 2-player mode*.
+  - **World:** a full stadium in vendored Three.js r128 (no new libraries): striped pitch with real markings, a goal net that bulges on a goal, ~750 instanced fans who jump on a goal, floodlights, friendly ad boards, wind flags, and day/sunset/night skies (lightning and fireworks in the final). Rayyan's team is Tim Kereta (shirt "RAYYAN 10"). The 6 opponents are original teams from his adventure world (Roket, Paus, Robot, Lab, Elang, Badai); there are no real clubs or brands.
+  - **Levels (unlock in order):**
+    1. Titik Lemah Kiper: coordinates on a grid over the goal.
+    2. Tendangan Lambung: type the kick power = distance in metres, with a labelled ruler on the grass.
+    3. Operan Jitu: pass on a protractor; a correct pass becomes a cut-scene where the teammate scores.
+    4. Gawang Terbelah: a fraction of the goal.
+    5. Angin Kencang: negatives on a number line; aim = target − wind.
+    6. FINAL at night against a giant keeper, then a trophy ceremony.
+
+    Each level has 5 tasks (the final has 6) with randomised numbers. Full detail is in `CLAUDE.md`.
+  - **Wrong answers:** the world reacts (the ball is saved, hits the post, falls short or blows wide). Then comes a two-step hint, including misconception hints for swapped coordinates, counting from the wrong post, and ignoring the wind or aiming with it. After 3 tries Kapi shows the answer with its working and a "Tendang bersama Kapi ⚽" button. Stars are given by misses (18★ max). The first miss per task logs `rayyanWeakSpots`.
+  - **Adu Penalti (2 players, no stars):** pick names or 🤖 Kapi. The shooter picks 1 of 6 zones, a "jangan intip!" cover screen hands the tablet over, and the keeper picks left, middle or right. Each side takes 5 kicks, the shootout ends early once the result is decided, then goes to sudden death.
+  - **New daily-quest topics:** `koordinat` and `sudut` (2 questions each in `rayyan.html` QUESTS, labels in `dashboard.html`), so a miss in this game can be healed by Misi Harian.
+  - **Files:** the new game; `rayyan.html` (16th ADVENTURES stop, first GAMES card, counts 16 / 4 game, BIOME colour, QUESTS, `WEAK_TOPIC_MAP`); `kids.html` (`sumStars`, pills); `assets/js/auth.js`; `dashboard.html` (`COURSE_NAMES`, `WEAK_TOPIC_MAP`, `TOPIC_LABELS`); `sw.js` (`PRECACHE`, `CACHE_VERSION` → `lwa-v6`); `index.html` kids strip (16 petualangan · 8 game); `CLAUDE.md`.
+  - **Checks:** headless Chromium (software WebGL) with real taps, at 1024×768, 390×844 and 844×390.
+    - All 6 levels were won at every size.
+    - 17★ were saved, as expected: the test misses 3 times on purpose on level 1.
+    - `lastPlayed` was saved, weak spots were logged for all 5 topics, and the start screen showed 17 / 18.
+    - Both penalty modes reached a winner (including sudden death and the early finish), and the stars stayed at 17.
+    - Zero JS errors.
+    - On every task, an automatic layout check confirmed: every button is on screen, at least 40 px and not under the coach; every key 3D point of the current camera framing is inside the free screen area; and the coach never says "Salah".
+    - The hubs show the card, and the weighted daily quest picks a koordinat question when that topic has misses.
+    - The screenshots were reviewed by eye.
+  - **Bugs found by the tests and fixed:**
+    - The assist button crashed (values were refreshed before the controls existed).
+    - Home, read-aloud and mute could not be tapped on menu screens, because the overlay covered the top bar.
+    - The coordinate grid and fraction lines were invisible: 1 px white lines on a white net. They are now coloured bars and tinted panes.
+    - The coach bubble grew after a hint and covered the goal. The camera now re-frames after every hint.
+    - On portrait phones the lob level was too small to count the grass stripes. It now has a labelled ruler and a steeper camera.
+    - The score pill was cut off on narrow phones.
+    - The goal was tiny on landscape phones. The controls moved to a right column.
+    - Teammate name tags covered the protractor numbers.
+    - The assist button ran off the right edge on landscape phones. It now wraps onto two lines.
+  - **Honest gaps (🧪):**
+    - Not yet played on a real device. Touch feel, frame rate with the crowd on an older tablet and `id-ID` voice availability are all unknown; headless WebGL is software-rendered, so it says nothing about speed.
+    - On a landscape phone the coordinate grid's numbers are small.
+    - The difficulty steps are a guess until Rayyan plays.
+    - The 2-player cover screen relies on the shooter not peeking, and the CPU keeper dives at random.
+
 ## 2026-11-28 (clarity fix)
 
 - ✅ **Pawai Hewan: levels that looked unanswerable.** Adhi sent a screenshot of a level with "no right answer": a translate round (Pawai Malam) where Kiki's row was cat, owl, rabbit and the choices were penguin, lion, frog. Diagnosis: every round always had a valid answer (the play-through taps one every time), but translate rounds accept *any* new animal for a new role and nothing on screen said so; the orange cat and orange lion also looked alike across the two rows. "Find the one in the wrong place" rounds have no buttons at all, which can read the same way.
