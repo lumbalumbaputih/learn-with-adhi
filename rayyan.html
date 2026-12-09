@@ -364,7 +364,7 @@
     <div class="hero-stats">
       <div class="stat-pill">⭐ <span id="totalStars">0</span> bintang terkumpul</div>
       <div class="stat-pill" id="streakPill">🔥 <span id="streakCount">0</span> hari beruntun</div>
-      <div class="stat-pill">🗺️ <span id="doneCount">0</span> / 15 petualangan selesai</div>
+      <div class="stat-pill">🗺️ <span id="doneCount">0</span> / 16 petualangan selesai</div>
       <div class="sync-pill" id="syncPill" title="Status sinkronisasi">
         <span id="syncIcon">☁️</span> <span id="syncLabel">Sinkron</span>
       </div>
@@ -409,7 +409,7 @@
   <section class="section">
     <div class="section-hdr">
       <h2 class="section-title">🎮 Ayo Main!</h2>
-      <div class="section-sub">3 game tersedia</div>
+      <div class="section-sub">4 game tersedia</div>
     </div>
     <div class="grid-2" id="gameGrid"></div>
   </section>
@@ -584,9 +584,24 @@
       progressKey: 'rayyanKebun',
       totalChapters: 6,
     },
+    {
+      emoji: '⚽',
+      title: 'Piala Kapi',
+      blurb: 'Turnamen sepak bola 3D! Bidik titik lemah kiper, lambungkan bola, oper dengan jitu, lawan angin — lalu angkat pialanya!',
+      href: 'courses/games/rayyan-bola-v1.html',
+      progressKey: 'rayyanBola',
+      totalChapters: 6,
+    },
   ];
 
   const GAMES = [
+    {
+      emoji: '⚽',
+      title: 'Piala Kapi',
+      thumbBg: '#DFF3E4',
+      blurb: 'Main bola 3D! Turnamen melawan 6 tim (bintangnya masuk ke petualanganmu), atau adu penalti berdua dengan Ayah, Ibu, atau Raya.',
+      href: 'courses/games/rayyan-bola-v1.html',
+    },
     {
       emoji: '🌻',
       title: 'Kebun Ajaib',
@@ -633,7 +648,7 @@
     rayyanMath:'#FFE0D6', rayyanMath3:'#E3F5EB', rayyanMath4:'#E6E7FA', rayyanMath5:'#D6F0F7',
     rayyanCoding:'#FCE8C8', rayyanMath6:'#ECECF2', rayyanCoding2:'#E6E7FA', rayyanMath7:'#EFE0F7',
     rayyanCoding3:'#F7E0EC', rayyanCoding4:'#FFF3C4', rayyanCoding5:'#D9F0FF', rayyanBridge:'#DCEFE6',
-    rayyanBalance:'#EFE0F7', rayyanMasinis:'#E8EBF8', rayyanKebun:'#E3F5D6',
+    rayyanBalance:'#EFE0F7', rayyanMasinis:'#E8EBF8', rayyanKebun:'#E3F5D6', rayyanBola:'#DFF3E4',
   };
   function buildMap() {
     // Determine status of each stop
@@ -866,6 +881,10 @@
     { t:'pecahan', q:'½ + ½ = ?',            opts:['1','½','¼','2'],     ans:0 },
     { t:'kali',    q:'5 × 5 × 2 = ?',        opts:['25','50','55','40'], ans:1 },
     { t:'kurang',  q:'90 − 45 = ?',          opts:['35','45','55','40'], ans:1 },
+    { t:'koordinat', q:'Titik (3, 2): berapa langkah ke kanan?', opts:['2','3','5','1'], ans:1 },
+    { t:'koordinat', q:'Dari (2, 1), geser 3 ke kanan. Titik barunya?', opts:['(5, 1)','(2, 4)','(3, 1)','(5, 4)'], ans:0 },
+    { t:'sudut',   q:'Sudut siku-siku = ?',  opts:['45°','90°','180°','60°'], ans:1 },
+    { t:'sudut',   q:'45° + 45° = ?',        opts:['80°','90°','100°','45°'], ans:1 },
   ];
   /* Which course chapters feed which drill topic */
   const WEAK_TOPIC_MAP = {
@@ -882,6 +901,9 @@
     'rayyanKebun:petak':'kali',              'rayyanKebun:air':'pecahan',
     'rayyanKebun:tumbuh':'pola',             'rayyanKebun:rangkai':'bagi',
     'rayyanKebun:pagar':'kali',              'rayyanKebun:badai':'pola',
+    'rayyanBola:koordinat':'koordinat',      'rayyanBola:jarak':'kali',
+    'rayyanBola:sudut':'sudut',              'rayyanBola:pecahan':'pecahan',
+    'rayyanBola:angin':'kurang',
   };
   function weakTopicWeights() {
     const w = {};
